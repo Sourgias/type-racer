@@ -6,6 +6,11 @@ Created on Tue Jan 14 15:50:47 2025
 """
 
 import pygame
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+def asset(*parts):
+    """Path to a file next to this script, so the game runs from any folder."""
+    return os.path.join(BASE_DIR, *parts)
 import random
 import math
 
@@ -33,11 +38,11 @@ class WordManager:
 
 # Load soldier attack animation frames
 attack_frames = [
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_1.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_2.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_vertical_1.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_vertical_2.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_vertical_3.png")
+    pygame.image.load(asset("soldier_attack/human_sword_1.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_2.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_vertical_1.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_vertical_2.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_vertical_3.png"))
 ]
 
 # Scale the attack animation frames (adjust size as needed)
@@ -47,11 +52,11 @@ attack_frames = [pygame.transform.scale(frame, (100, 100)) for frame in attack_f
 
 # Load soldier attack animation frames
 attack_frames = [
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_1.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_2.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_vertical_1.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_vertical_2.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_attack\human_sword_vertical_3.png")
+    pygame.image.load(asset("soldier_attack/human_sword_1.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_2.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_vertical_1.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_vertical_2.png")),
+    pygame.image.load(asset("soldier_attack/human_sword_vertical_3.png"))
 ]
 
 # Scale the attack animation frames (adjust size as needed)
@@ -60,14 +65,14 @@ attack_frames = [pygame.transform.scale(frame, (100, 100)) for frame in attack_f
 
 # Load the orc walk animation frames
 orc_frames = [
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_0.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_1.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_2.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_3.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_4.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_5.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_6.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\orc_walk\orc_walk_7.png"),
+    pygame.image.load(asset("orc_walk/orc_walk_0.png")),
+    pygame.image.load(asset("orc_walk/orc_walk_1.png")),
+    pygame.image.load(asset("orc_walk/orc_walk_2.png")),
+    pygame.image.load(asset("orc_walk/orc_walk_3.png")),
+    pygame.image.load(asset("orc_walk/orc_walk_4.png")),
+    pygame.image.load(asset("orc_walk/orc_walk_5.png")),
+    pygame.image.load(asset("orc_walk/orc_walk_6.png")),
+    pygame.image.load(asset("orc_walk/orc_walk_7.png")),
 ]
 
 orc_frames = [pygame.transform.flip(frame, True, False) for frame in orc_frames]
@@ -110,13 +115,13 @@ class Orc:
 
 # Load soldier walking animation frames
 soldier_frames = [
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_walk\human_walk_1.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_walk\human_walk_2.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_walk\human_walk_3.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_walk\human_walk_4.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_walk\human_walk_5.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_walk\human_walk_6.png"),
-    pygame.image.load(r"C:\Users\User\Desktop\vampire\soldier_walk\human_walk_7.png"),
+    pygame.image.load(asset("soldier_walk/human_walk_1.png")),
+    pygame.image.load(asset("soldier_walk/human_walk_2.png")),
+    pygame.image.load(asset("soldier_walk/human_walk_3.png")),
+    pygame.image.load(asset("soldier_walk/human_walk_4.png")),
+    pygame.image.load(asset("soldier_walk/human_walk_5.png")),
+    pygame.image.load(asset("soldier_walk/human_walk_6.png")),
+    pygame.image.load(asset("soldier_walk/human_walk_7.png")),
 ]
 
 # Scale the soldier frames (adjust size as needed)
@@ -165,16 +170,16 @@ class Soldier:
         # Return True if collision detected
         return soldier_rect.colliderect(orc_rect)
 
-font=pygame.font.Font (r"C:\Users\User\Desktop\vampire\Letterstyle(1).ttf",40)
+font=pygame.font.Font (asset("Letterstyle(1).ttf"),40)
 
 
 
 # Example usage:
-word_manager = WordManager(r"C:\Users\User\Desktop\vampire\wordtxt.txt")
+word_manager = WordManager(asset("wordtxt.txt"))
 random_word = word_manager.get_random_word()
 
 # Load the background image
-background_image = pygame.image.load(r"C:\Users\User\Desktop\vampire\bg.png")
+background_image = pygame.image.load(asset("bg.png"))
 
 # Resize the background image to fit the screen dimensions
 background_image = pygame.transform.scale(background_image, (WINDOW_WIDTH, WINDOW_HEIGHT))
